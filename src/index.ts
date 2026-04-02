@@ -11,6 +11,7 @@ import sectionsRouter from './routes/sections';
 import enrollmentsRouter from './routes/enrollments';
 import curriculumVersionsRouter from './routes/curriculumVersions';
 import curriculumVersionSubjectsRouter from './routes/curriculumVersionSubjects';
+import promotionsRouter from './routes/promotions';
 import pool from './db';
 import errorHandler from './middleware/errorHandler';
 
@@ -25,6 +26,7 @@ app.use('/sections', sectionsRouter);
 app.use('/enrollments', enrollmentsRouter);
 app.use('/curriculum-versions', curriculumVersionsRouter);
 app.use('/curriculum-version-subjects', curriculumVersionSubjectsRouter);
+app.use('/promotions', promotionsRouter);
 
 // centralized error handler
 app.use(errorHandler);

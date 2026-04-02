@@ -70,7 +70,7 @@ export const listEnrollmentsByAcademicYear = async (req: Request, res: Response)
   const result = await pool.query(
     `SELECT e.*,
             s.id AS student_id,
-            s.name AS student_name,
+            concat_ws(' ', s.first_name, s.last_name) AS student_name,
             ay.year_name AS academic_year_name,
             c.class_name,
             sec.section_name
@@ -91,7 +91,7 @@ export const listEnrollmentsByClass = async (req: Request, res: Response) => {
   const result = await pool.query(
     `SELECT e.*,
             s.id AS student_id,
-            s.name AS student_name,
+            concat_ws(' ', s.first_name, s.last_name) AS student_name,
             ay.year_name AS academic_year_name,
             c.class_name,
             sec.section_name

@@ -63,7 +63,7 @@ export const listStudentsByClass = async (req: Request, res: Response) => {
   const query = academicYearId
     ? `SELECT e.*,
              s.id AS student_id,
-             s.name AS student_name,
+             concat_ws(' ', s.first_name, s.last_name) AS student_name,
              ay.year_name AS academic_year_name,
              sec.section_name
        FROM enrollments e
@@ -74,7 +74,7 @@ export const listStudentsByClass = async (req: Request, res: Response) => {
        ORDER BY ay.start_date, e.roll_number`
     : `SELECT e.*,
              s.id AS student_id,
-             s.name AS student_name,
+             concat_ws(' ', s.first_name, s.last_name) AS student_name,
              ay.year_name AS academic_year_name,
              sec.section_name
        FROM enrollments e

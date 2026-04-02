@@ -15,32 +15,83 @@ export const getStudent = async (req: Request, res: Response) => {
 };
 
 export const createStudent = async (req: Request, res: Response) => {
-  const { name, email, age } = req.body as Student;
-  if (!name || !email) return res.status(400).json({ error: 'name and email required' });
+  const { firstName, lastName, age, parentContactNo, dateOfBirth, gender, contactInfo, admissionDate, currentStatus } =
+    req.body as Student;
+
+  if (!firstName || !lastName) {
+    return res.status(400).json({ error: 'firstName and lastName required' });
+  }
   try {
     const result = await pool.query(
-      'INSERT INTO students (name, email, age) VALUES ($1, $2, $3) RETURNING *',
-      [name, email, age || null]
+      `INSERT INTO students
+        (first_name, last_name, age, date_of_birth, gender, contact_info, parent_contact_no, admission_date, current_status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       RETURNING *`,
+      [
+        firstName,
+        lastName,
+        age ?? null,
+        dateOfBirth ?? null,
+        gender ?? null,
+        contactInfo ?? null,
+        parentContactNo ?? null,
+        admissionDate ?? null,
+        currentStatus ?? null,
+      ]
     );
     res.status(201).json(result.rows[0]);
   } catch (err: any) {
-    if (err?.code === '23505') return res.status(409).json({ error: 'Email already exists' });
     throw err;
   }
 };
 
 export const updateStudent = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const { name, email, age } = req.body as Student;
+  const {
+    firstName,
+    lastName,
+    age,
+    parentContactNo,
+    dateOfBirth,
+    gender,
+    contactInfo,
+    admissionDate,
+    currentStatus,
+  } = req.body as Student;
+
+  if (!firstName || !lastName) {
+    return res.status(400).json({ error: 'firstName and lastName required' });
+  }
   try {
     const result = await pool.query(
-      'UPDATE students SET name = $1, email = $2, age = $3 WHERE id = $4 RETURNING *',
-      [name, email, age, id]
+      `UPDATE students
+       SET first_name = $1,
+           last_name = $2,
+           age = $3,
+           date_of_birth = $4,
+           gender = $5,
+           contact_info = $6,
+           parent_contact_no = $7,
+           admission_date = $8,
+           current_status = $9
+       WHERE id = $10
+       RETURNING *`,
+      [
+        firstName,
+        lastName,
+        age ?? null,
+        dateOfBirth ?? null,
+        gender ?? null,
+        contactInfo ?? null,
+        parentContactNo ?? null,
+        admissionDate ?? null,
+        currentStatus ?? null,
+        id,
+      ]
     );
     if (result.rows.length === 0) return res.status(404).json({ error: 'Not found' });
     res.json(result.rows[0]);
   } catch (err: any) {
-    if (err?.code === '23505') return res.status(409).json({ error: 'Email already exists' });
     throw err;
   }
 };
@@ -60,7 +111,7 @@ export const listStudentsByClass = async (req: Request, res: Response) => {
   const query = academicYearId
     ? `SELECT e.*,
              s.id AS student_id,
-             s.name AS student_name,
+             concat_ws(' ', s.first_name, s.last_name) AS student_name,
              ay.year_name AS academic_year_name,
              c.class_name,
              sec.section_name
@@ -73,7 +124,7 @@ export const listStudentsByClass = async (req: Request, res: Response) => {
        ORDER BY ay.start_date, e.roll_number`
     : `SELECT e.*,
              s.id AS student_id,
-             s.name AS student_name,
+             concat_ws(' ', s.first_name, s.last_name) AS student_name,
              ay.year_name AS academic_year_name,
              c.class_name,
              sec.section_name
@@ -98,7 +149,7 @@ export const listStudentsBySection = async (req: Request, res: Response) => {
   const query = academicYearId
     ? `SELECT e.*,
              s.id AS student_id,
-             s.name AS student_name,
+             concat_ws(' ', s.first_name, s.last_name) AS student_name,
              ay.year_name AS academic_year_name,
              c.class_name,
              sec.section_name
@@ -111,7 +162,7 @@ export const listStudentsBySection = async (req: Request, res: Response) => {
        ORDER BY ay.start_date, e.roll_number`
     : `SELECT e.*,
              s.id AS student_id,
-             s.name AS student_name,
+             concat_ws(' ', s.first_name, s.last_name) AS student_name,
              ay.year_name AS academic_year_name,
              c.class_name,
              sec.section_name

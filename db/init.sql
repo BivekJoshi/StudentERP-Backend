@@ -3,8 +3,6 @@
 -- Students (keep current columns for compatibility with existing CRUD code)
 CREATE TABLE IF NOT EXISTS students (
   id SERIAL PRIMARY KEY,
-  name TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL,
   age INT,
 
   -- Extended metadata (nullable so existing inserts keep working)
@@ -13,15 +11,22 @@ CREATE TABLE IF NOT EXISTS students (
   date_of_birth DATE,
   gender TEXT,
   contact_info JSONB,
+  parent_contact_no TEXT,
   admission_date DATE,
   current_status TEXT
 );
+
+-- If an older schema exists (name/email), drop them as requested.
+ALTER TABLE students DROP CONSTRAINT IF EXISTS students_email_key;
+ALTER TABLE students DROP COLUMN IF EXISTS name;
+ALTER TABLE students DROP COLUMN IF EXISTS email;
 
 ALTER TABLE students ADD COLUMN IF NOT EXISTS first_name TEXT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS last_name TEXT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS date_of_birth DATE;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS gender TEXT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS contact_info JSONB;
+ALTER TABLE students ADD COLUMN IF NOT EXISTS parent_contact_no TEXT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS admission_date DATE;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS current_status TEXT;
 

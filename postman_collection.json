@@ -1,0 +1,618 @@
+{
+  "info": {
+    "name": "StudentERP Backend - School Management API",
+    "description": "Postman collection for the StudentERP PostgreSQL (MERN backend) endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "academicYearId",
+      "value": "1"
+    },
+    {
+      "key": "academicYearId2",
+      "value": "2"
+    },
+    {
+      "key": "classId",
+      "value": "1"
+    },
+    {
+      "key": "classId2",
+      "value": "2"
+    },
+    {
+      "key": "sectionId",
+      "value": "1"
+    },
+    {
+      "key": "sectionId2",
+      "value": "2"
+    },
+    {
+      "key": "curriculumVersionId",
+      "value": "1"
+    },
+    {
+      "key": "subjectId",
+      "value": "1"
+    },
+    {
+      "key": "subjectId2",
+      "value": "2"
+    },
+    {
+      "key": "enrollmentId",
+      "value": "1"
+    },
+    {
+      "key": "sectionRowId",
+      "value": "1"
+    },
+    {
+      "key": "curriculumVersionSubjectRowId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "List students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students"
+          }
+        },
+        {
+          "name": "Get student by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Prabesh\",\n  \"email\": \"prabesh01@example.com\",\n  \"age\": 21\n}\n"
+            },
+            "url": "{{base_url}}/students"
+          }
+        },
+        {
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Prabesh Updated\",\n  \"email\": \"prabesh01.updated@example.com\",\n  \"age\": 22\n}\n"
+            },
+            "url": "{{base_url}}/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Delete student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Students by class",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/by-class/{{classId}}"
+          }
+        },
+        {
+          "name": "Students by section",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/by-section/{{sectionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Academic Years",
+      "item": [
+        {
+          "name": "List academic years",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/academic-years"
+          }
+        },
+        {
+          "name": "Get academic year",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/academic-years/{{academicYearId}}"
+          }
+        },
+        {
+          "name": "Create academic year",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"yearName\": \"2027\",\n  \"startDate\": \"2027-04-01\",\n  \"endDate\": \"2028-03-31\",\n  \"isActive\": true\n}\n"
+            },
+            "url": "{{base_url}}/academic-years"
+          }
+        },
+        {
+          "name": "Update academic year",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"yearName\": \"2027\",\n  \"startDate\": \"2027-04-01\",\n  \"endDate\": \"2028-03-31\",\n  \"isActive\": false\n}\n"
+            },
+            "url": "{{base_url}}/academic-years/{{academicYearId}}"
+          }
+        },
+        {
+          "name": "Delete academic year",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/academic-years/{{academicYearId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "List classes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/classes"
+          }
+        },
+        {
+          "name": "Get class",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/classes/{{classId}}"
+          }
+        },
+        {
+          "name": "Create class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"className\": \"Grade 6\",\n  \"baseTuitionFee\": 5000\n}\n"
+            },
+            "url": "{{base_url}}/classes"
+          }
+        },
+        {
+          "name": "Update class",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"className\": \"Grade 6\",\n  \"baseTuitionFee\": 5500\n}\n"
+            },
+            "url": "{{base_url}}/classes/{{classId}}"
+          }
+        },
+        {
+          "name": "Delete class",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/classes/{{classId}}"
+          }
+        },
+        {
+          "name": "Class students (enrollment join)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/classes/{{classId}}/students?academicYearId={{academicYearId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sections",
+      "item": [
+        {
+          "name": "List sections",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/sections"
+          }
+        },
+        {
+          "name": "Get section",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/sections/{{sectionId}}"
+          }
+        },
+        {
+          "name": "Create section",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": {{classId}},\n  \"sectionName\": \"A\",\n  \"capacity\": 40\n}\n"
+            },
+            "url": "{{base_url}}/sections"
+          }
+        },
+        {
+          "name": "Update section",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": {{classId}},\n  \"sectionName\": \"A\",\n  \"capacity\": 45\n}\n"
+            },
+            "url": "{{base_url}}/sections/{{sectionRowId}}"
+          }
+        },
+        {
+          "name": "Delete section",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/sections/{{sectionRowId}}"
+          }
+        },
+        {
+          "name": "Sections by class",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/sections/by-class/{{classId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrollments",
+      "item": [
+        {
+          "name": "List enrollments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/enrollments"
+          }
+        },
+        {
+          "name": "Get enrollment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/enrollments/{{enrollmentId}}"
+          }
+        },
+        {
+          "name": "Create enrollment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"academicYearId\": {{academicYearId}},\n  \"classId\": {{classId}},\n  \"sectionId\": {{sectionId}},\n  \"rollNumber\": 1,\n  \"status\": \"Enrolled\"\n}\n"
+            },
+            "url": "{{base_url}}/enrollments"
+          }
+        },
+        {
+          "name": "Update enrollment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"academicYearId\": {{academicYearId}},\n  \"classId\": {{classId}},\n  \"sectionId\": {{sectionId}},\n  \"rollNumber\": 2,\n  \"status\": \"Enrolled\"\n}\n"
+            },
+            "url": "{{base_url}}/enrollments/{{enrollmentId}}"
+          }
+        },
+        {
+          "name": "Delete enrollment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/enrollments/{{enrollmentId}}"
+          }
+        },
+        {
+          "name": "Enrollments by academic year",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/enrollments/by-academic-year/{{academicYearId}}"
+          }
+        },
+        {
+          "name": "Enrollments by class",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/enrollments/by-class/{{classId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Curriculum",
+      "item": [
+        {
+          "name": "Curriculum Versions",
+          "item": [
+            {
+              "name": "List curriculum versions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/curriculum-versions"
+              }
+            },
+            {
+              "name": "Get curriculum version",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/curriculum-versions/{{curriculumVersionId}}"
+              }
+            },
+            {
+              "name": "Create curriculum version",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"academicYearId\": {{academicYearId2}},\n  \"classId\": {{classId}},\n  \"versionName\": \"2027 Curriculum\",\n  \"description\": \"Curriculum for the academic year 2027\"\n}\n"
+                },
+                "url": "{{base_url}}/curriculum-versions"
+              }
+            },
+            {
+              "name": "Update curriculum version",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"academicYearId\": {{academicYearId2}},\n  \"classId\": {{classId}},\n  \"versionName\": \"2027 Curriculum (Updated)\",\n  \"description\": \"Updated description\"\n}\n"
+                },
+                "url": "{{base_url}}/curriculum-versions/{{curriculumVersionId}}"
+              }
+            },
+            {
+              "name": "Delete curriculum version",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{base_url}}/curriculum-versions/{{curriculumVersionId}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Curriculum Version Subjects",
+          "item": [
+            {
+              "name": "List curriculum version subjects (with subject_name)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/curriculum-version-subjects"
+              }
+            },
+            {
+              "name": "Get curriculum version subject",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/curriculum-version-subjects/{{curriculumVersionSubjectRowId}}"
+              }
+            },
+            {
+              "name": "Add multiple subjects to a curriculum version (bulk)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"curriculumVersionId\": {{curriculumVersionId}},\n  \"subjects\": [\n    { \"subjectId\": {{subjectId}}, \"sortOrder\": 1 },\n    { \"subjectId\": {{subjectId2}}, \"sortOrder\": 2 }\n  ]\n}\n"
+                },
+                "url": "{{base_url}}/curriculum-version-subjects"
+              }
+            },
+            {
+              "name": "Add one subject to a curriculum version (single)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"curriculumVersionId\": {{curriculumVersionId}},\n  \"subjectId\": {{subjectId}},\n  \"sortOrder\": 1\n}\n"
+                },
+                "url": "{{base_url}}/curriculum-version-subjects"
+              }
+            },
+            {
+              "name": "Update curriculum version subject row",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"curriculumVersionId\": {{curriculumVersionId}},\n  \"subjectId\": {{subjectId2}},\n  \"sortOrder\": 3\n}\n"
+                },
+                "url": "{{base_url}}/curriculum-version-subjects/{{curriculumVersionSubjectRowId}}"
+              }
+            },
+            {
+              "name": "Delete curriculum version subject row",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{base_url}}/curriculum-version-subjects/{{curriculumVersionSubjectRowId}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Promotions (Year-End Processing)",
+      "item": [
+        {
+          "name": "Single promotion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"fromAcademicYearId\": {{academicYearId}},\n  \"fromClassId\": {{classId}},\n  \"toAcademicYearId\": {{academicYearId2}},\n  \"toClassId\": {{classId2}},\n\n  \"outcome\": \"Promoted\",\n  \"promotedSectionId\": {{sectionId2}},\n\n  \"failedClassId\": {{classId}},\n  \"failedSectionId\": {{sectionId}},\n\n  \"updateSourceStatus\": true,\n  \"setActiveAcademicYear\": false\n}\n"
+            },
+            "url": "{{base_url}}/promotions/single"
+          }
+        },
+        {
+          "name": "Bulk promotion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromAcademicYearId\": {{academicYearId}},\n  \"fromClassId\": {{classId}},\n  \"toAcademicYearId\": {{academicYearId2}},\n  \"toClassId\": {{classId2}},\n\n  \"promotedSectionId\": {{sectionId2}},\n\n  \"failedStudentIds\": [],\n  \"failedSectionId\": {{sectionId}},\n  \"failedClassId\": {{classId}},\n\n  \"updateSourceStatus\": true,\n  \"setActiveAcademicYear\": false,\n  \"onlyUnpromoted\": true\n}\n"
+            },
+            "url": "{{base_url}}/promotions/bulk"
+          }
+        }
+      ]
+    }
+  ]
+}
+
