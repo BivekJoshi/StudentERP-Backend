@@ -26,7 +26,66 @@ export const getCurriculumVersionSubject = async (req: Request, res: Response) =
 };
 
 export const createCurriculumVersionSubject = async (req: Request, res: Response) => {
-  const { curriculumVersionId, subjectId, sortOrder } = req.body as CurriculumVersionSubject;
+  const body = req.body as
+    | (CurriculumVersionSubject & { subjects?: undefined })
+    | { curriculumVersionId: number; subjects: Array<{ subjectId: number; sortOrder?: number }> };
+
+  const curriculumVersionId = (body as any).curriculumVersionId as number | undefined;
+
+  // Bulk form:
+  // {
+  //   "curriculumVersionId": 1,
+  //   "subjects": [{ "subjectId": 10, "sortOrder": 1 }, { "subjectId": 11 }]
+  // }
+  if (Array.isArray((body as any).subjects)) {
+    const subjects = (body as any).subjects as Array<{ subjectId: number; sortOrder?: number }>;
+    if (!curriculumVersionId || subjects.length === 0) {
+      return res.status(400).json({ error: 'curriculumVersionId and subjects[] required' });
+    }
+
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+
+      const insertedRows: any[] = [];
+      for (let i = 0; i < subjects.length; i++) {
+        const subjectId = subjects[i]?.subjectId;
+        if (!subjectId) continue;
+
+        const sortOrder = subjects[i]?.sortOrder ?? i + 1;
+
+        // If a subject already exists in the curriculum, do nothing (avoid failing the whole batch)
+        const result = await client.query(
+          `INSERT INTO curriculum_version_subjects
+           (curriculum_version_id, subject_id, sort_order)
+           VALUES ($1, $2, $3)
+           ON CONFLICT (curriculum_version_id, subject_id) DO NOTHING
+           RETURNING *`,
+          [curriculumVersionId, subjectId, sortOrder]
+        );
+
+        insertedRows.push(...result.rows);
+      }
+
+      await client.query('COMMIT');
+
+      res.status(201).json({
+        insertedCount: insertedRows.length,
+        rows: insertedRows,
+      });
+    } catch (err: any) {
+      await client.query('ROLLBACK');
+      throw err;
+    } finally {
+      client.release();
+    }
+
+    return;
+  }
+
+  // Single form:
+  // { curriculumVersionId, subjectId, sortOrder? }
+  const { subjectId, sortOrder } = body as CurriculumVersionSubject;
   if (!curriculumVersionId || !subjectId) {
     return res.status(400).json({ error: 'curriculumVersionId and subjectId required' });
   }

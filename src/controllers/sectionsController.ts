@@ -60,3 +60,9 @@ export const deleteSection = async (req: Request, res: Response) => {
   res.json({ success: true });
 };
 
+export const listSectionsByClass = async (req: Request, res: Response) => {
+  const classId = Number(req.params.classId);
+  const result = await pool.query('SELECT * FROM sections WHERE class_id = $1 ORDER BY section_name', [classId]);
+  res.json(result.rows);
+};
+

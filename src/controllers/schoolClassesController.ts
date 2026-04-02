@@ -55,3 +55,37 @@ export const deleteSchoolClass = async (req: Request, res: Response) => {
   res.json({ success: true });
 };
 
+export const listStudentsByClass = async (req: Request, res: Response) => {
+  const classId = Number(req.params.id);
+  const academicYearIdRaw = req.query.academicYearId;
+  const academicYearId = academicYearIdRaw ? Number(academicYearIdRaw) : undefined;
+
+  const query = academicYearId
+    ? `SELECT e.*,
+             s.id AS student_id,
+             s.name AS student_name,
+             ay.year_name AS academic_year_name,
+             sec.section_name
+       FROM enrollments e
+       JOIN students s ON s.id = e.student_id
+       JOIN academic_years ay ON ay.id = e.academic_year_id
+       JOIN sections sec ON sec.id = e.section_id
+       WHERE e.class_id = $1 AND e.academic_year_id = $2
+       ORDER BY ay.start_date, e.roll_number`
+    : `SELECT e.*,
+             s.id AS student_id,
+             s.name AS student_name,
+             ay.year_name AS academic_year_name,
+             sec.section_name
+       FROM enrollments e
+       JOIN students s ON s.id = e.student_id
+       JOIN academic_years ay ON ay.id = e.academic_year_id
+       JOIN sections sec ON sec.id = e.section_id
+       WHERE e.class_id = $1
+       ORDER BY ay.start_date, e.roll_number`;
+
+  const params = academicYearId ? [classId, academicYearId] : [classId];
+  const result = await pool.query(query, params);
+  res.json(result.rows);
+};
+

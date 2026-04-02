@@ -65,3 +65,45 @@ export const deleteEnrollment = async (req: Request, res: Response) => {
   res.json({ success: true });
 };
 
+export const listEnrollmentsByAcademicYear = async (req: Request, res: Response) => {
+  const academicYearId = Number(req.params.academicYearId);
+  const result = await pool.query(
+    `SELECT e.*,
+            s.id AS student_id,
+            s.name AS student_name,
+            ay.year_name AS academic_year_name,
+            c.class_name,
+            sec.section_name
+     FROM enrollments e
+     JOIN students s ON s.id = e.student_id
+     JOIN academic_years ay ON ay.id = e.academic_year_id
+     JOIN classes c ON c.id = e.class_id
+     JOIN sections sec ON sec.id = e.section_id
+     WHERE e.academic_year_id = $1
+     ORDER BY e.roll_number`,
+    [academicYearId]
+  );
+  res.json(result.rows);
+};
+
+export const listEnrollmentsByClass = async (req: Request, res: Response) => {
+  const classId = Number(req.params.classId);
+  const result = await pool.query(
+    `SELECT e.*,
+            s.id AS student_id,
+            s.name AS student_name,
+            ay.year_name AS academic_year_name,
+            c.class_name,
+            sec.section_name
+     FROM enrollments e
+     JOIN students s ON s.id = e.student_id
+     JOIN academic_years ay ON ay.id = e.academic_year_id
+     JOIN classes c ON c.id = e.class_id
+     JOIN sections sec ON sec.id = e.section_id
+     WHERE e.class_id = $1
+     ORDER BY ay.start_date, e.roll_number`,
+    [classId]
+  );
+  res.json(result.rows);
+};
+
