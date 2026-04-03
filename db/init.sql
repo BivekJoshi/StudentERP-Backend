@@ -39,6 +39,39 @@ CREATE TABLE IF NOT EXISTS academic_years (
   is_active BOOLEAN NOT NULL DEFAULT FALSE
 );
 
+-- Ensure only one academic year can be active at a time.
+-- If there are multiple active rows (old data), keep the smallest id active and set the rest to false.
+WITH active AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS rn
+  FROM academic_years
+  WHERE is_active = true
+)
+UPDATE academic_years a
+SET is_active = false
+FROM active
+WHERE a.id = active.id
+  AND active.rn <> 1;
+
+CREATE UNIQUE INDEX IF NOT EXISTS academic_years_single_active_idx
+  ON academic_years (is_active)
+  WHERE is_active = true;
+
+CREATE OR REPLACE FUNCTION enforce_single_active_academic_year()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.is_active THEN
+    UPDATE academic_years SET is_active = false WHERE is_active = true;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS academic_years_single_active_trg ON academic_years;
+CREATE TRIGGER academic_years_single_active_trg
+BEFORE INSERT OR UPDATE OF is_active ON academic_years
+FOR EACH ROW
+EXECUTE FUNCTION enforce_single_active_academic_year();
+
 -- School classes (e.g. Grade 10)
 CREATE TABLE IF NOT EXISTS classes (
   id SERIAL PRIMARY KEY,
